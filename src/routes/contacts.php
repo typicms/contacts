@@ -54,7 +54,7 @@ Route::middleware('admin')
 /*
  * API routes
  */
-Route::middleware(['api', 'auth:api'])->prefix('api')->group(function (Router $router): void {
+Route::middleware(['web', 'api', 'auth'])->prefix('api')->group(function (Router $router): void {
     $router->get('contacts', [ApiController::class, 'index'])->middleware('can:read contacts');
     $router->patch('contacts/{contact}', [ApiController::class, 'updatePartial'])->middleware('can:update contacts');
     $router->delete('contacts/{contact}', [ApiController::class, 'destroy'])->middleware('can:delete contacts');
