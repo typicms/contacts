@@ -24,7 +24,7 @@
 
             {!! BootForm::open()->action(ModuleUrl::index('contacts'))->multipart() !!}
 
-            @include('public::contacts._fields')
+            @include('public.contacts._fields')
 
             <div class="d-grid">
                 <button class="btn-solid theme-primary btn-lg" type="submit">{{ __('Send') }}</button>

@@ -8,5 +8,5 @@
 />
 
 <div class="form-body">
-    @include('public::contacts._fields')
+    @include('public.contacts._fields')
 </div>

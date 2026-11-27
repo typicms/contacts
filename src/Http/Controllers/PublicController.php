@@ -21,14 +21,14 @@ final class PublicController extends BasePublicController
     #[NoCache]
     public function form(): View
     {
-        return view('public::contacts.form');
+        return view('public.contacts.form');
     }
 
     #[NoCache]
     public function sent(): View|RedirectResponse
     {
         if (session('success')) {
-            return view('public::contacts.sent');
+            return view('public.contacts.sent');
         }
 
         return redirect(url('/'));

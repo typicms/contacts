@@ -18,7 +18,7 @@ final class AdminController extends BaseAdminController
 {
     public function index(): View
     {
-        return view('admin::contacts.index');
+        return view('admin.contacts.index');
     }
 
     public function export(Request $request): BinaryFileResponse
@@ -32,12 +32,12 @@ final class AdminController extends BaseAdminController
     {
         $model = new Contact;
 
-        return view('admin::contacts.create', ['model' => $model]);
+        return view('admin.contacts.create', ['model' => $model]);
     }
 
     public function edit(Contact $contact): View
     {
-        return view('admin::contacts.edit', ['model' => $contact]);
+        return view('admin.contacts.edit', ['model' => $contact]);
     }
 
     public function store(FormRequest $request): RedirectResponse

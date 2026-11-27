@@ -16,20 +16,7 @@ class ModuleServiceProvider extends ServiceProvider
     {
         $this->loadRoutesFrom(__DIR__.'/../routes/contacts.php');
 
-        $this->loadViewsFrom([
-            resource_path('views/admin'),
-            __DIR__.'/../../resources/views/admin',
-        ], 'admin');
-
-        $this->loadViewsFrom([
-            resource_path('views/public'),
-            __DIR__.'/../../resources/views/public',
-        ], 'public');
-
-        $this->loadViewsFrom([
-            resource_path('views/mail'),
-            __DIR__.'/../../resources/views/mail',
-        ], 'mails');
+        View::addLocation(__DIR__.'/../../resources/views');
 
         $this->publishes([
             __DIR__.'/../../database/migrations/create_contacts_table.php.stub' => getMigrationFileName(
@@ -46,7 +33,7 @@ class ModuleServiceProvider extends ServiceProvider
             __DIR__.'/../../resources/views/mail/contacts' => resource_path('views/mail/contacts'),
         ], ['typicms-views', 'typicms-mail-views', 'typicms-mail-contacts-views']);
 
-        View::composer('admin::core._sidebar', SidebarViewComposer::class);
+        View::composer('admin.core._sidebar', SidebarViewComposer::class);
 
     }
 
