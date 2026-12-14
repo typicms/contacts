@@ -19,7 +19,6 @@
                 name="checkbox"
                 v-if="$can('update contacts')||$can('delete contacts')"
             ></item-list-column-header>
-            <item-list-column-header name="edit" v-if="$can('update contacts')"></item-list-column-header>
             <item-list-column-header
                 name="created_at"
                 sortable
@@ -54,11 +53,14 @@
                     :loading="loading"
                 ></item-list-checkbox>
             </td>
-            <td v-if="$can('update contacts')">
-                <item-list-edit-button :url="'/admin/contacts/' + model.id + '/edit'"></item-list-edit-button>
-            </td>
             <td>@{{ formatDate(model.created_at) }}</td>
-            <td>@{{ model.name }}</td>
+            <td>
+                <item-list-edit-link
+                    :url="'/admin/contacts/' + model.id + '/edit'"
+                    :enabled="$can('update contacts')"
+                    :label="model.name"
+                ></item-list-edit-link>
+            </td>
             <td>
                 <a :href="'mailto:' + model.email">@{{ model.email }}</a>
             </td>
